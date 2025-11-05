@@ -23,130 +23,138 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final secondaryTextColor = Colors.grey.shade800;
     final primaryTextColor = Colors.white;
+    final screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
+      backgroundColor: Colors.black,
       body: SafeArea(
         child: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
-          child: Stack(
-            children: [
-              //Título
-              Align(
-                alignment: const Alignment(0, -1),
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 100),
-                  child: Text(
-                    'CuidaDor',
-                    style: GoogleFonts.oswald(
-                      color: primaryTextColor,
-                      fontSize: 50,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 30),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: 400,
+                  minHeight: screenHeight * 0.85,
                 ),
-              ),
-
-              //Campo Usuário
-              Align(
-                alignment: const Alignment(-0.72, -0.12),
-                child: const Text(
-                  'Usuário',
-                  style: TextStyle(color: Colors.white, fontSize: 16),
-                ),
-              ),
-              Align(
-                alignment: const Alignment(0, -0.04),
-                child: SizedBox(
-                  width: 300,
-                  child: TextFormField(
-                    controller: _userController,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: secondaryTextColor,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: BorderSide.none,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    //Logo
+                    Text(
+                      'CuidaDor',
+                      style: GoogleFonts.oswald(
+                        color: primaryTextColor,
+                        fontSize: 50,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                ),
-              ),
+                    const SizedBox(height: 60),
 
-              //Campo Senha
-              Align(
-                alignment: const Alignment(-0.72, 0.09),
-                child: const Text(
-                  'Senha',
-                  style: TextStyle(color: Colors.white, fontSize: 16),
-                ),
-              ),
-              Align(
-                alignment: const Alignment(0, 0.18),
-                child: SizedBox(
-                  width: 300,
-                  child: TextFormField(
-                    controller: _passwordController,
-                    obscureText: true,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: secondaryTextColor,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: BorderSide.none,
+                    //Campo usuário
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        'Usuário',
+                        style: GoogleFonts.inter(
+                          color: Colors.white,
+                          fontSize: 16,
+                        ),
                       ),
                     ),
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                ),
-              ),
+                    const SizedBox(height: 5),
+                    TextFormField(
+                      controller: _userController,
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: secondaryTextColor,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                    const SizedBox(height: 20),
 
-              //Botões
-              Align(
-                alignment: const Alignment(-0.67, 0.36),
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('Botão CADASTRAR pressionado');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: secondaryTextColor,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                    //Campo senha
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        'Senha',
+                        style: GoogleFonts.inter(
+                          color: Colors.white,
+                          fontSize: 16,
+                        ),
+                      ),
                     ),
-                    fixedSize: const Size(120, 40),
-                  ),
-                  child: Text(
-                    'CADASTRAR',
-                    style: GoogleFonts.interTight(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
+                    const SizedBox(height: 5),
+                    TextFormField(
+                      controller: _passwordController,
+                      obscureText: true,
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: secondaryTextColor,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                      style: const TextStyle(color: Colors.white),
                     ),
-                  ),
+                    const SizedBox(height: 40),
+
+                    //Botões
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {
+                            print('Botão CADASTRAR pressionado');
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: secondaryTextColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            fixedSize: const Size(120, 40),
+                          ),
+                          child: Text(
+                            'CADASTRAR',
+                            style: GoogleFonts.interTight(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {
+                            print('Botão ENTRAR pressionado');
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: secondaryTextColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            fixedSize: const Size(120, 40),
+                          ),
+                          child: Text(
+                            'ENTRAR',
+                            style: GoogleFonts.interTight(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                  ],
                 ),
               ),
-              Align(
-                alignment: const Alignment(0.64, 0.36),
-                child: ElevatedButton(
-                  onPressed: () {
-                    print('Botão ENTRAR pressionado');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: secondaryTextColor,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    fixedSize: const Size(120, 40),
-                  ),
-                  child: Text(
-                    'ENTRAR',
-                    style: GoogleFonts.interTight(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),
